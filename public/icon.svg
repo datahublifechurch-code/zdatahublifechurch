@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#5b54e0"/>
+  <g fill="none" stroke="#ffffff" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Simple church mark: roof + steeple + door -->
+    <path d="M256 96 L256 150"/>
+    <path d="M256 96 L296 70 L296 110"/>
+    <path d="M150 256 L256 170 L362 256"/>
+    <path d="M170 256 L170 392 L342 392 L342 256"/>
+    <path d="M226 392 L226 312 Q256 286 286 312 L286 392"/>
+  </g>
+</svg>

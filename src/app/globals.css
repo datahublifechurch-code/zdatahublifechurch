@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens.
+ * The platform targets a calm, premium, trustworthy aesthetic for church
+ * leadership. One primary accent (indigo-violet), generous spacing, rounded
+ * cards, and a matched light/dark palette driven by CSS variables so theme
+ * switching is instant and SSR-safe.
+ */
+
+:root {
+  --background: #f7f8fb;
+  --foreground: #14151a;
+
+  --card: #ffffff;
+  --card-foreground: #14151a;
+
+  --muted: #f1f3f7;
+  --muted-foreground: #62677a;
+
+  --border: #e4e8f0;
+  --input: #e4e8f0;
+  --ring: #6366f1;
+
+  --primary: #5b54e0;
+  --primary-foreground: #ffffff;
+
+  --accent: #eef0fe;
+  --accent-foreground: #3a33c8;
+
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+
+  --success-soft: #dcfce7;
+  --warning-soft: #fef3c7;
+  --danger-soft: #fee2e2;
+
+  --radius: 0.9rem;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #14151a;
+  --sidebar-accent: #eef0fe;
+
+  color-scheme: light;
+}
+
+.dark {
+  --background: #0c0d12;
+  --foreground: #eceef5;
+
+  --card: #15171f;
+  --card-foreground: #eceef5;
+
+  --muted: #1c1f29;
+  --muted-foreground: #9aa1b4;
+
+  --border: #262a36;
+  --input: #262a36;
+  --ring: #818cf8;
+
+  --primary: #818cf8;
+  --primary-foreground: #0c0d12;
+
+  --accent: #1d2030;
+  --accent-foreground: #c7cbff;
+
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --danger: #f87171;
+
+  --success-soft: #052e1a;
+  --warning-soft: #2a1c02;
+  --danger-soft: #2c0d0d;
+
+  --sidebar: #0f1117;
+  --sidebar-foreground: #eceef5;
+  --sidebar-accent: #1d2030;
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-success-soft: var(--success-soft);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger-soft: var(--danger-soft);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html,
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle scrollbar that fits the calm aesthetic. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+  background-clip: padding-box;
+}
+
+/* Accessible focus ring. */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.35s ease-out both;
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 var(--ring);
+  }
+  70% {
+    box-shadow: 0 0 0 12px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 1.4s ease-out infinite;
+}

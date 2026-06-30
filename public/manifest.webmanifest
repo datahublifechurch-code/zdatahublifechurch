@@ -1,0 +1,39 @@
+{
+  "name": "LifeChurch Hub — Global Church Management",
+  "short_name": "LifeChurch Hub",
+  "description": "Unified attendance, membership, and growth analytics across every LifeChurch campus worldwide.",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f8fb",
+  "theme_color": "#5b54e0",
+  "categories": ["productivity", "business", "utilities"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Gate Keeper",
+      "short_name": "Gate",
+      "url": "/gate",
+      "description": "Open the live QR check-in screen"
+    },
+    {
+      "name": "Members",
+      "short_name": "Members",
+      "url": "/members"
+    }
+  ]
+}

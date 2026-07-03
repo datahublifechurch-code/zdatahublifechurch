@@ -31,6 +31,7 @@ CREATE TABLE IF NOT EXISTS users (
   password_hash TEXT NOT NULL,
   full_name TEXT NOT NULL,
   avatar_url TEXT,
+  phone TEXT,
   role_id UUID NOT NULL REFERENCES roles(id),
   church_id UUID,
   member_id UUID,

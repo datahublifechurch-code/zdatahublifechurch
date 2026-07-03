@@ -17,6 +17,7 @@ export const getRoles = async () => sqlite.getRoles();
 export const getRoleByKey = async (key: any) => sqlite.getRoleByKey(key);
 export const getUserByEmail = async (email: string) => sqlite.getUserByEmail(email);
 export const getUserById = async (id: string) => sqlite.getUserById(id);
+export const getUserByPhone = async (phone: string) => sqlite.getUserByPhone(phone);
 export const touchUserSignIn = async (id: string) => sqlite.touchUserSignIn(id);
 export const listUsers = async () => sqlite.listUsers();
 

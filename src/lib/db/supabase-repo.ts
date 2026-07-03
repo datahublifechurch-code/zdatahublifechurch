@@ -149,6 +149,22 @@ export async function getUserById(id: string): Promise<AuthUser | undefined> {
   };
 }
 
+/** Look up a user by phone. Matches the stored value or a digits-only compare. */
+export async function getUserByPhone(phone: string): Promise<AuthUser | undefined> {
+  const digits = phone.replace(/[^\d]/g, "");
+  // Try exact, then a LIKE on the last 10 digits (handles +63 vs 0 prefixes).
+  let { data } = await sb().from("users").select("*, roles(key, name)").eq("phone", phone).limit(1);
+  if (!data?.length) ({ data } = await sb().from("users").select("*, roles(key, name)").ilike("phone", `%${digits.slice(-10)}`).limit(1));
+  if (!data?.length) return undefined;
+  const r = data[0] as any;
+  return {
+    ...r,
+    role_key: r.roles?.key,
+    role_name: r.roles?.name,
+    is_active: bool(r.is_active),
+  };
+}
+
 export async function touchUserSignIn(id: string) {
   await sb().from("users").update({ last_sign_in_at: new Date().toISOString() }).eq("id", id);
 }
@@ -510,10 +526,7 @@ export async function getGlobalStats(): Promise<GlobalStats> {
     attendance_this_week: await count("attendance_summaries", "id", { scan_date: weekAgo }),
     attendance_this_month: await count("attendance_summaries", "id", { scan_date: monthAgo }),
     new_members_this_month: await count("members", "id", { created_at: monthAgo }),
-    active_members: await count("members", "id").then(async (n) => {
-      const { count: a } = await sb().from("members").select("id", { count: "exact", head: true }).eq("is_active", true);
-      return a ?? 0;
-    }),
+    active_members: (await sb().from("members").select("id", { count: "exact", head: true }).eq("is_active", true)).count ?? 0,
     live_checkins: await count("attendance_logs", "id", { scanned_at: tenMinAgo }),
   };
 }

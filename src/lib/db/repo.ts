@@ -163,6 +163,19 @@ export function getUserById(id: string): AuthUser | undefined {
   return { ...row, is_active: bool(row.is_active) } as AuthUser;
 }
 
+/** Look up a user by phone number (E.164 or local format). */
+export function getUserByPhone(phone: string): AuthUser | undefined {
+  const row = getDb()
+    .prepare(
+      `SELECT u.*, r.key AS role_key, r.name AS role_name
+       FROM users u JOIN roles r ON r.id = u.role_id
+       WHERE u.phone = ? OR REPLACE(REPLACE(REPLACE(u.phone,'+',''),' ',''),'-','') = REPLACE(REPLACE(REPLACE(?,'+',''),' ',''),'-','')`,
+    )
+    .get(phone, phone) as Row | undefined;
+  if (!row) return undefined;
+  return { ...row, is_active: bool(row.is_active) } as AuthUser;
+}
+
 export function touchUserSignIn(id: string) {
   getDb()
     .prepare("UPDATE users SET last_sign_in_at = datetime('now') WHERE id = ?")

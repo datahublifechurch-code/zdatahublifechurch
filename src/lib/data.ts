@@ -20,6 +20,7 @@ export const getRoles = impl.getRoles;
 export const getRoleByKey = impl.getRoleByKey;
 export const getUserByEmail = impl.getUserByEmail;
 export const getUserById = impl.getUserById;
+export const getUserByPhone = impl.getUserByPhone;
 export const touchUserSignIn = impl.touchUserSignIn;
 export const listUsers = impl.listUsers;
 
